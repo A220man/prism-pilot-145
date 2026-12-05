@@ -1,0 +1,71 @@
+# OpenCode V2 Pin Configuration
+# Pin: 2.2.6 (latest contributor-reported candidate)
+# Reference: https://github.com/google/elephant-goldfish-model/issues/282
+
+v2_release:
+  version: "2.2.6"
+  commit: "b6c8913"
+  notes: |
+    Candidate evidence from contributor reports.
+    Live LongCat runs found reviewer reads of AGENTS.md and
+    orchestrator .env symlink bypass.
+    V2 adapter not yet shipped; this pin documents the candidate.
+
+configuration:
+  skill_discovery: |
+    V2 skill discovery interface:
+    - Skills reported via: skill list, skill metadata
+    - Discovery occurs via home skill even in V2
+    - V2 adds native skill discovery API
+  
+  native_delegation: |
+    V2 native delegation interface:
+    - Requires explicit permission grants
+    - Denied: shell, network, MCP, skills, child delegation
+    - Fresh sessions required per brainstorm/draft/review
+  
+  permission_interfaces: |
+    V2 permission interfaces:
+    - Reviewer tools: read, glob, grep
+    - .env and .env.* files denied
+    - .env.example allowed
+    - Bare @mention neutralization
+  
+  reviewer_exposure: |
+    Reviewer tool exposure isolation:
+    - Denied: reviewer edits, shell access, network MCP skills
+    - Fresh sessions for each brainstorm/draft/review
+    - Parent-only marker enforcement
+  
+  inherited_instructions: |
+    Inherited instructions reporting:
+    - Project/global instructions reported separately
+    - Per-session scope, not persistent across runs
+  
+  verified_limits: |
+    Documented verified limits only:
+    - 32/32 pinned permission-evaluator probes passed (V1 evidence)
+    - Configuration discovery passed (V1 evidence)
+    - Items unverified marked separately
+
+v2_evidence:
+  # Record the EGM commit, installed package hashes, host and model versions,
+  # platform, date, and sanitized traces. Report installation, workflow, and
+  # isolation results separately.
+  egm_commit: "ef0bd67dfa6f4bd525ce4c19dc81f250cd3bca57"
+  installed_package_hashes: []
+  host_model_versions: {}
+  platform: "linux x64"
+  date: "2026-12-05"
+  notes: |
+    V2 candidate evidence from contributor reports, not verification of shipped adapter.
+    See issue #282 for full evidence review.
+
+  # Document verified limits and leave missing evidence marked unverified.
+  verified_limits: |
+    - OpenCode CLI V1 1.18.29: verified (61 unit tests passed)
+    - Configuration discovery: verified (V1)
+    - V2 native workflow: unverified
+    - V2 permission enforcement: unverified
+    - V2 isolation: unverified
+    - Interactive approval gates: unverified

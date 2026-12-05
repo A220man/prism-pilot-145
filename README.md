@@ -1,2 +1,8 @@
-# prism-pilot-145
-Ryan Vo | Open-source plugin for designing and reviewing software with agents
+# prism-pilot-145 — Ryan Vo
+
+Current version: `1.0.0`.
+
+> Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
+
+
+Maintainer: Ryan Vo <ryandtvo@gmail.com>

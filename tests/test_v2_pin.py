@@ -53,3 +53,13 @@ def test_env_denial():
         "V2 config must document .env denial"
     # .env.example should be mentioned as allowed
     assert ".env.example" in content, "V2 config should mention .env.example as allowed"
+
+
+def test_v2_evidence_verified_limits_clarified():
+    """V2 evidence verified_limits must clarify test count origin."""
+    with open(V2_PIN_PATH) as f:
+        content = f.read()
+    # The verified_limits should reference the test count origin
+    assert "elephant-goldfish-model V1 evidence" in content, \
+        "V2 evidence verified_limits must clarify test count origin"
+    # .env denial and .env.example checks are in test_env_denial

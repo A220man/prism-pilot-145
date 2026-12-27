@@ -63,3 +63,23 @@ def test_v2_evidence_verified_limits_clarified():
     assert "elephant-goldfish-model V1 evidence" in content, \
         "V2 evidence verified_limits must clarify test count origin"
     # .env denial and .env.example checks are in test_env_denial
+
+def test_v2_evidence_structure():
+    """V2 evidence dict must have all expected keys."""
+    with open(V2_PIN_PATH) as f:
+        config = yaml.safe_load(f)
+    evidence = config.get("v2_evidence", {})
+    expected_keys = {
+        "date",
+        "egm_commit",
+        "host_model_versions",
+        "installed_package_hashes",
+        "notes",
+        "platform",
+        "verified_limits",
+    }
+    actual_keys = set(evidence.keys())
+    missing = expected_keys - actual_keys
+    extra = actual_keys - expected_keys
+    assert not missing, f"V2 evidence missing keys: {missing}"
+    assert not extra, f"V2 evidence unexpected keys: {extra}"
